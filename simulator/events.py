@@ -3,8 +3,9 @@ import uuid
 from datetime import datetime
 from faker import Faker
 
-fake = Faker()
+fake = Faker() #generates realistic fake data like names, UUIDs, adresses etc. 
 
+#product catalog
 PRODUCTS = [
     {"id": "P001", "name": "Milk", "category": "dairy"},
     {"id": "P002", "name": "Bread", "category": "bakery"},
@@ -20,33 +21,36 @@ PAYMENT_METHODS = ["card", "cash", "vipps", "apple_pay"]
 COURIERS = ["courier_A", "courier_B", "courier_C", "courier_D"]
 
 def generate_order_event(): 
-    product = random.choice(PRODUCTS)
-    return {
+    product = random.choice(PRODUCTS) #pick a random product from the catalog 
+
+    return { #return a dictionary representing one order event 
         "event_type": "order_created", 
-        "timestamp": datetime.utcnow().isoformat(), 
-        "order_id": str(uuid.uuid4()), 
-        "customer_id": fake.uuid4(), 
+        "timestamp": datetime.utcnow().isoformat(), #time
+        "order_id": str(uuid.uuid4()), #unique id for order
+        "customer_id": fake.uuid4(), #fake customer id
         "product_id": product["id"], 
         "product_name": product["name"], 
         "category": product["category"],
-        "quantity": random.randint(1, 10),
-        "total_price": round(random.uniform(5.0, 200.0), 2),
+        "quantity": random.randint(1, 10), #random quantity between 1 and 10
+        "total_price": round(random.uniform(5.0, 200.0), 2), #random price between 5 and 200
     }
 
 def generate_payment_event(order_id): 
+    #linked to an order via order_id
     return {
         "event_type": "payment_processed",
         "timestamp": datetime.utcnow().isoformat(), 
         "order_id": order_id, 
         "amount": round(random.uniform(5.0, 200.0), 2), 
         "method": random.choice(PAYMENT_METHODS), 
-        "status": "failed" if random.random() < 0.05 else "success",
-        "processing_time_ms": random.randint(50, 2000),
+        "status": "failed" if random.random() < 0.05 else "success", #5% chance of failure
+        "processing_time_ms": random.randint(50, 2000), #random processing time between 50ms and 2000ms
     }
 
 def generate_inventory_event(): 
     product = random.choice(PRODUCTS)
-    stock = random.randint(0, 200)
+    stock = random.randint(0, 200) #random stock level between 0 and 200
+
     return {
         "event_type": "inventory_updated", 
         "timestamp": datetime.utcnow().isoformat(), 
@@ -61,8 +65,8 @@ def generate_delivery_event(order_id):
     return {
         "event_type": "delivery_completed", 
         "timestamp": datetime.utcnow().isoformat(), 
-        "order_id": order_id,
+        "order_id": order_id, #links back to the original order
         "courier_id": random.choice(COURIERS),
-        "duration_minutes": random.randint(15, 120),
+        "duration_minutes": random.randint(15, 120), #random delivery time between 15 and 120 minutes
         "status": "delivered",
     }

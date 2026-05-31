@@ -1,3 +1,5 @@
+# This module defines a simple client to send retail events to an Elasticsearch instance.
+
 import requests
 import json
 
